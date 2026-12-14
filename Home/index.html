@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <!-- Umami Analytics -->
+    <script defer
+        src="https://cloud.umami.is/script.js"
+        data-website-id="bf42791a-3232-4c54-a008-def0f9b5e8b8">
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tobias Demmel</title>
+
+    <link rel="stylesheet" href="../Style.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img src="Pictures/Logo.png" alt="Logo">
+            <span>Tobias Demmel</span>
+        </a>
+    </header>
+
+    <main>
+        <section class="navigation-section" id="navigation">
+
+            <aside class="symbol-panel">
+                <div class="symbol-stage">
+                    <img class="symbol-base" src="Pictures/Logo 2.png" alt="">
+                    <img class="symbol-fill" src="Pictures/Logo 2.png" alt="">
+                </div>
+
+                <div class="scroll-progress">
+                    <span class="scroll-progress__fill"></span>
+                </div>
+
+                <div class="symbol-caption">
+                    SCROLL TO EXPLORE
+                </div>
+            </aside>
+
+            <div class="pages-column">
+
+                <div class="section-heading">
+                    <span class="eyebrow">WELCOME</span>
+
+                    <h1>Meine Themen</h1>
+
+                    <p>
+                        Eine Sammlung meiner Projekte,
+                        Interessen und wissenschaftlichen Arbeiten.
+                    </p>
+                </div>
+
+                <nav class="page-list" aria-label="Unterseiten">
+
+                    <!-- LaTeX -->
+                    <a class="page-link" href="../LaTeX/latex.html">
+                        <span class="page-icon">
+                            <img src="Pictures/Latex.png" alt="">
+                        </span>
+                        <span class="page-title">LaTeX</span>
+                    </a>
+
+                    <!-- Lebenslauf -->
+                    <a class="page-link" href="../CV/cv.html">
+                        <span class="page-icon">
+                            <img class="resume-icon"
+                                 src="Pictures/Resume.jpg"
+                                 alt="">
+                        </span>
+                        <span class="page-title">Lebenslauf</span>
+                    </a>
+
+                    <!-- Photography -->
+                    <a class="page-link" href="../Photography/fotographie.html">
+                        <span class="page-icon">
+                            <svg
+                                class="page-icon-svg"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true">
+
+                                <path d="M3 7h3l2-3h8l2 3h3v13H3z"/>
+                                <circle cx="12" cy="13" r="4"/>
+                                <circle cx="18" cy="10" r="1"/>
+                            </svg>
+                        </span>
+                        <span class="page-title">Fotographie</span>
+                    </a>
+
+                    <!-- Kontakt -->
+                    <a class="page-link" href="../Contact/contact.html">
+                        <span class="page-icon">
+                            <svg
+                                class="page-icon-svg"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true">
+
+                                <rect x="3" y="5" width="18" height="14" rx="1"/>
+                                <path d="m3 7 9 7 9-7"/>
+                            </svg>
+                        </span>
+                        <span class="page-title">Kontakt</span>
+                    </a>
+
+                </nav>
+            </div>
+        </section>
+    </main>
+
+    <footer class="navbar">
+        <a href="index.html">
+            <img class="logo2" src="Pictures/Logo.png" alt="Logo">
+        </a>
+
+        <div class="kontakt">
+            <a href="mailto:kontakt@t-demmel.de">
+                kontakt@t-demmel.de
+            </a>
+
+            <a href="https://t-demmel.de">
+                https://t-demmel.de
+            </a>
+        </div>
+    </footer>
+
+    <!-- Scroll-Animation -->
+    <script>
+        const navigationSection =
+            document.querySelector(".navigation-section");
+
+        const symbolPanel =
+            document.querySelector(".symbol-panel");
+
+        const symbolStage =
+            document.querySelector(".symbol-stage");
+
+        const progressFill =
+            document.querySelector(".scroll-progress__fill");
+
+        let ticking = false;
+
+        function updateScrollProgress() {
+            const sectionTop =
+                window.scrollY +
+                navigationSection.getBoundingClientRect().top;
+
+            const scrollDistance = Math.max(
+                navigationSection.offsetHeight -
+                symbolPanel.offsetHeight,
+                1
+            );
+
+            const progress = Math.min(
+                1,
+                Math.max(
+                    0,
+                    (window.scrollY - sectionTop) /
+                    scrollDistance
+                )
+            );
+
+            symbolStage.style.setProperty(
+                "--progress",
+                (progress * 100) + "%"
+            );
+
+            progressFill.style.transform =
+                "scaleY(" + progress + ")";
+
+            ticking = false;
+        }
+
+        function requestProgressUpdate() {
+            if (!ticking) {
+                window.requestAnimationFrame(updateScrollProgress);
+                ticking = true;
+            }
+        }
+
+        window.addEventListener(
+            "scroll",
+            requestProgressUpdate,
+            { passive: true }
+        );
+
+        window.addEventListener("resize", requestProgressUpdate);
+        window.addEventListener("load", requestProgressUpdate);
+
+        updateScrollProgress();
+    </script>
+
+</body>
+</html>

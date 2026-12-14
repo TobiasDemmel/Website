@@ -1,0 +1,65 @@
+        <!-- =====================================
+             KAPITEL 1: GEAR
+        ====================================== -->
+
+        <details class="photo-chapter">
+
+            <summary>Gear</summary>
+
+            <div class="chapter-content">
+
+                <div class="camera-showcase">
+
+                    <!-- Kamera -->
+                    <figure class="gear-item">
+
+                        <div class="video-wrapper">
+
+                            <video
+                                id="camera-video"
+                                muted
+                                loop
+                                playsinline
+                                preload="none"
+                                controls>
+
+                                <source
+                                    src="Videos/SonyAlpha6000-Neuer.mp4"
+                                    type="video/mp4">
+
+                                Dein Browser unterstützt die Wiedergabe dieses Videos nicht.
+
+                            </video>
+
+                        </div>
+
+                        <figcaption>
+                            Sony α6000 (24.3 MP APS-C)
+                        </figcaption>
+
+                    </figure>
+
+
+                    <!-- Objektiv -->
+                    <figure class="gear-item">
+
+                        <div class="lens-image-wrapper">
+
+                            <img
+                                src="Pictures/Sony SELP-18105G.jpg"
+                                alt="Sony SELP18105G 18-105 mm F4 G OSS Objektiv">
+
+                        </div>
+
+                        <figcaption>
+                            Sony SELP18105G (18-105 mm F4 G OSS)
+                        </figcaption>
+
+                    </figure>
+
+                </div>
+
+            </div>
+
+        </details>
+

@@ -1,0 +1,1736 @@
+
+/* =========================================
+   ALLGEMEINE EINSTELLUNGEN
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+}
+
+body {
+    margin: 0;
+    background-color: #f7f7f7;
+    color: #292929;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body,
+h1, h2, h3, h4, h5, h6,
+p, a, span, button {
+    font-family: "Latin Modern Roman", "Computer Modern", serif;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.site-header {
+    height: 85px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+    background-color: #666666;
+    color: white;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 21px;
+}
+
+.brand img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+
+/* =========================================
+   HAUPTNAVIGATION
+========================================= */
+
+.navigation-section {
+    display: grid;
+    grid-template-columns:
+        minmax(280px, 0.85fr)
+        minmax(0, 1.15fr);
+    gap: clamp(30px, 6vw, 100px);
+    max-width: 1500px;
+    min-height: 165vh;
+    margin: 0 auto;
+    padding: 0 5%;
+    align-items: stretch;
+}
+
+
+/* =========================================
+   LINKE SEITE: STICKY SYMBOL
+========================================= */
+
+.symbol-panel {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    height: 100svh;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.symbol-stage {
+    position: relative;
+    width: min(85%, 450px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    --progress: 0%;
+}
+
+.symbol-stage img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.symbol-base {
+    filter: grayscale(1);
+    opacity: 0.20;
+}
+
+.symbol-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    clip-path: inset(calc(100% - var(--progress)) 0 0 0);
+}
+
+.scroll-progress {
+    position: absolute;
+    right: 3%;
+    top: 20%;
+    bottom: 20%;
+    width: 2px;
+    background-color: #dedede;
+    overflow: hidden;
+}
+
+.scroll-progress__fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: #555;
+    transform: scaleY(0);
+    transform-origin: top;
+}
+
+.symbol-caption {
+    position: absolute;
+    bottom: 9%;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #999;
+}
+
+
+/* =========================================
+   RECHTE SEITE: NAVIGATION
+========================================= */
+
+.pages-column {
+    min-height: 165vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    padding: 5vh 0;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: bold;
+    color: #999;
+}
+
+.section-heading h1 {
+    font-size: clamp(35px, 5vw, 58px);
+    margin: 15px 0;
+    font-weight: 600;
+}
+
+.section-heading p {
+    max-width: 500px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #777;
+}
+
+
+/* =========================================
+   NAVIGATIONSLISTE
+========================================= */
+
+.page-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    max-width: 520px;
+}
+
+.page-link {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    min-height: 145px;
+    padding: 18px 12px;
+    background-color: transparent;
+    border-radius: 6px;
+    color: #292929;
+    text-decoration: none;
+    text-align: center;
+    transition:
+        transform .2s ease,
+        background-color .2s ease,
+        color .2s ease,
+        box-shadow .2s ease;
+}
+
+.page-link:hover {
+    background-color: #292929;
+    color: white;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .12);
+}
+
+
+/* =========================================
+   NAVIGATIONSSYMBOLE
+========================================= */
+
+.page-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 65px;
+    height: 65px;
+}
+
+.page-icon img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: grayscale(1);
+    transition: transform .2s ease;
+}
+
+.page-icon .resume-icon {
+    object-fit: contain;
+}
+
+.page-icon-svg {
+    width: 48px;
+    height: 48px;
+    color: #292929;
+    transition:
+        color .2s ease,
+        transform .2s ease;
+}
+
+.page-link:hover .page-icon img,
+.page-link:hover .page-icon-svg {
+    transform: scale(1.08);
+}
+
+.page-link:hover .page-icon-svg {
+    color: white;
+}
+
+
+/* =========================================
+   NAVIGATIONSSCHRIFT
+========================================= */
+
+.page-title {
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: .3px;
+}
+
+.page-link:focus-visible {
+    outline: 3px solid #292929;
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   UNTERSEITEN: ALLGEMEINES LAYOUT
+========================================= */
+
+.content-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 70px 5% 100px;
+    min-height: 75vh;
+}
+
+.page-intro {
+    margin-bottom: 65px;
+}
+
+.page-intro .eyebrow {
+    display: block;
+    margin-bottom: 15px;
+}
+
+.page-intro h1 {
+    font-size: clamp(38px, 5vw, 58px);
+    margin: 0 0 20px;
+}
+
+.page-intro p,
+.page-description {
+    max-width: 650px;
+    color: #777;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+.page-description {
+    position: relative;
+    transform: none;
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+.page-title-row {
+    flex-shrink: 0;
+}
+
+.page-description {
+    min-height: 0;
+}
+
+
+/* Zurück-Link */
+
+.back-link {
+    display: inline-block;
+    margin-top: 30px;
+    color: #292929;
+    text-decoration: none;
+    font-size: 14px;
+    padding-bottom: 5px;
+    transition: color .2s ease;
+}
+
+.back-link:hover {
+    color: #888;
+}
+
+
+/* =========================================
+   LATEX: PLOTS
+========================================= */
+
+.latex-section {
+    margin-bottom: 90px;
+}
+
+.Beschriftung {
+    font-size: 21px;
+    margin-top: 45px;
+    margin-bottom: 20px;
+}
+
+.example {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    margin-bottom: 70px;
+}
+
+.plot-frame {
+    width: 48%;
+    height: 350px;
+    border: none;
+    background-color: white;
+}
+
+.example pre {
+    flex: 1;
+    min-width: 0;
+    max-height: 350px;
+    overflow: auto;
+    padding: 20px;
+    background-color: #f0f0f0;
+    border-radius: 5px;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.example code {
+    font-family: inherit;
+}
+
+
+/* =========================================
+   LEBENSLAUF
+========================================= */
+
+.resume-image {
+    display: block;
+    max-width: 100%;
+    width: 800px;
+    height: auto;
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   FOTOGRAPHIE: ALLGEMEINES
+========================================= */
+
+.video-section {
+    max-width: 950px;
+    margin: 0 auto 70px;
+}
+
+.video-heading {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.video-description {
+    color: #777;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: #111;
+    border-radius: 5px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .10);
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video-external-link {
+    display: inline-block;
+    margin-top: 18px;
+    color: #292929;
+    text-decoration: none;
+    border-bottom: 1px solid #999;
+    padding-bottom: 4px;
+    transition: color .2s ease;
+}
+
+.video-external-link:hover {
+    color: #888;
+}
+
+
+/* =========================================
+   GEAR: KAMERA UND OBJEKTIV
+========================================= */
+
+.camera-showcase {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+    width: 100%;
+}
+
+.gear-item {
+    margin: 0;
+    min-width: 0;
+}
+
+/* Gleiche Mediengröße */
+
+.camera-showcase .video-wrapper,
+.lens-image-wrapper {
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+/* Video */
+
+.camera-showcase .video-wrapper {
+    position: relative;
+    background-color: #111;
+}
+
+.camera-showcase .video-wrapper video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background-color: #111;
+}
+
+/* Objektivbild */
+
+.lens-image-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+}
+
+.lens-image-wrapper img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* Captions */
+
+.gear-item figcaption {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #666;
+}
+
+.lens-caption {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #555;
+}
+
+
+/* =========================================
+   FOTOGALERIE
+========================================= */
+
+.photo-gallery-section {
+    width: 100%;
+    margin: 70px auto;
+}
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.photo-item {
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+    width: 100%;
+}
+
+.photo-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 0.2s ease;
+}
+
+.photo-item img:hover {
+    transform: scale(1.035);
+}
+
+.photo-item figcaption {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: #666;
+    text-align: center;
+    width: 100%;
+    overflow-wrap: break-word;
+}
+
+/* Individuelle Bildausschnitte */
+
+.photo-item img.photo-04657 {
+    object-position: 50% 30%;
+}
+
+.photo-item img.photo-04595 {
+    object-position: 50% 50%;
+}
+
+.photo-item img.photo-05091 {
+    object-position: 70% 40%;
+}
+
+
+/* =========================================
+   LIGHTBOX
+========================================= */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.92);
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   KONTAKT
+========================================= */
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-size: 17px;
+}
+
+.contact-info a {
+    color: #292929;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.contact-info a:hover {
+    color: #888;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.navbar {
+    width: 100%;
+    max-width: 1080px;
+    height: 1px;
+    margin: 40px auto 30px;
+    padding: 0;
+    background-color: #d0d0d0;
+    border: none;
+}
+
+.logo2 {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+}
+
+.kontakt {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.kontakt a {
+    color: white;
+    text-decoration: none;
+}
+
+.kontakt a:hover {
+    color: #aaa;
+}
+
+
+/* =========================================
+   HAMBURGER-MENÜ
+========================================= */
+
+.menu-container {
+    position: relative;
+    z-index: 1000;
+    width: 90%;
+    max-width: 1200px;
+    margin: 25px auto 0;
+}
+
+.menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 42px;
+    height: 42px;
+    padding: 8px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    flex-shrink: 0;
+    min-width: 42px;
+    min-height: 42px;
+}
+
+.menu-toggle:hover {
+    background-color: #e9e9e9;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background-color: #292929;
+    border-radius: 2px;
+    transition:
+        transform 0.25s ease,
+        opacity 0.25s ease;
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Dropdown */
+
+.menu-dropdown {
+    position: absolute;
+    top: 52px;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    min-width: 210px;
+    padding: 8px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        visibility 0.2s ease;
+}
+
+.menu-dropdown.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.menu-dropdown a {
+    padding: 12px 15px;
+    color: #292929;
+    text-decoration: none;
+    font-size: 15px;
+    border-radius: 6px;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.menu-dropdown a:hover {
+    background-color: #292929;
+    color: white;
+}
+
+
+/* =========================================
+   PHOTOGRAPHY: STICKY TITELZEILE
+========================================= */
+
+.page-title-row {
+    position: sticky;
+    top: 0;
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 65px;
+    padding: 10px 0;
+    background-color: #f7f7f7;
+    overflow: visible;
+}
+
+.page-title-row h1 {
+    margin: 0;
+    font-size: clamp(38px, 5vw, 58px);
+    text-align: left;
+}
+
+/* Menü links außerhalb der Überschriftenkante */
+
+.page-title-row .menu-container {
+    position: absolute;
+    right: calc(100% + 8px);
+    width: auto;
+    max-width: none;
+    margin: 0;
+    z-index: 1002;
+}
+
+.content-page {
+    overflow: visible;
+}
+
+.page-title-row {
+    overflow: visible;
+}
+
+.page-title-row .menu-container,
+.page-title-row .menu-toggle {
+    flex-shrink: 0;
+}
+
+/* Zurück-nach-oben-Button */
+
+.top-button {
+    position: absolute;
+    left: calc(100% + 8px);
+    right: auto;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 6px;
+    color: #292929;
+    background: transparent;
+    text-decoration: none;
+    font-size: 25px;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.top-button:hover {
+    background-color: #e9e9e9;
+    transform: translateY(calc(-50% - 3px));
+}
+
+
+/* =========================================
+   AUFKLAPPBARE PHOTOGRAPHY-KAPITEL
+========================================= */
+
+.photo-chapter {
+    width: 100%;
+    margin: 0 0 18px;
+    border: none;
+}
+
+.photo-chapter summary {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 22px 40px 22px 0;
+    font-size: 23px;
+    font-weight: 500;
+    color: #292929;
+    cursor: pointer;
+    list-style: none;
+}
+
+.photo-chapter summary::-webkit-details-marker {
+    display: none;
+}
+
+.photo-chapter summary::after {
+    content: "+";
+    position: absolute;
+    right: 8px;
+    font-size: 27px;
+    font-weight: 300;
+    transition: transform 0.5s ease;
+}
+
+.photo-chapter[open] summary::after {
+    content: "−";
+    transform: rotate(180deg);
+}
+
+.photo-chapter summary:hover {
+    color: #777;
+}
+
+.chapter-content {
+    height: 0;
+    overflow: hidden;
+    opacity: 0;
+}
+
+
+/* =========================================
+   HOME-LINK
+========================================= */
+
+.home-link-container {
+    width: 100%;
+    padding: 18px 5% 0;
+}
+
+.home-link {
+    display: inline-block;
+    color: #666;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.2s ease;
+}
+
+.home-link:hover {
+    color: #000;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 850px) {
+
+    .navigation-section {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        gap: 0;
+    }
+
+    .symbol-panel {
+        position: relative;
+        height: 38vh;
+        min-height: 260px;
+    }
+
+    .symbol-stage {
+        width: min(55%, 280px);
+    }
+
+    .scroll-progress {
+        right: 5%;
+        top: 15%;
+        bottom: 15%;
+    }
+
+    .symbol-caption {
+        bottom: 3%;
+    }
+
+    .pages-column {
+        min-height: auto;
+        display: block;
+        padding: 35px 0 70px;
+    }
+
+    .page-list {
+        margin: 0 auto;
+    }
+}
+
+
+/* Tablets und kleinere Displays */
+
+@media (max-width: 750px) {
+
+    .camera-showcase {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .camera-showcase .video-wrapper,
+    .lens-image-wrapper {
+        height: 250px;
+    }
+
+    .photo-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* Smartphones */
+
+@media (max-width: 550px) {
+
+    .site-header {
+        height: 70px;
+        padding: 0 20px;
+    }
+
+    .brand {
+        font-size: 18px;
+    }
+
+    .brand img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .navigation-section {
+        padding: 0 20px;
+    }
+
+    .page-list {
+        gap: 10px;
+    }
+
+    .page-link {
+        min-height: 125px;
+        padding: 12px 5px;
+    }
+
+    .page-icon {
+        width: 55px;
+        height: 55px;
+    }
+
+    .page-icon-svg {
+        width: 42px;
+        height: 42px;
+    }
+
+    .page-title {
+        font-size: 16px;
+    }
+
+    .content-page {
+        padding: 45px 20px 70px;
+    }
+
+    .video-heading {
+        font-size: 20px;
+    }
+
+    .navbar {
+        padding: 20px;
+    }
+
+    .photo-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .page-title-row .menu-container {
+        right: calc(100% + 2px);
+    }
+
+    .page-title-row h1 {
+        font-size: clamp(32px, 8vw, 42px);
+    }
+
+    .top-button {
+        width: 36px;
+        height: 36px;
+    }
+
+    .photo-chapter summary {
+        font-size: 20px;
+    }
+}
+
+
+/* =========================================
+   REDUZIERTE BEWEGUNG
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .page-link,
+    .photo-item img,
+    .chapter-content {
+        transition: none;
+        animation: none;
+    }
+}
+
+
+@media (max-width: 1333px) {
+    .content-page {
+        width: calc(100% - 100px);
+    }
+}
+
+@media (max-width: 600px) {
+    .content-page {
+        width: calc(100% - 80px);
+    }
+}
+
+
+.page-description {
+    width: 100%;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   FESTER DIASHOW-HINTERGRUND
+========================================= */
+
+.gallery-slideshow {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+    border-radius: 0;
+    background-color: #111;
+
+    pointer-events: none;
+}
+
+.slideshow-image {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: 50% 50%;
+
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+}
+
+.slideshow-image.visible {
+    opacity: 1;
+}
+
+/* =========================================
+   SCROLL-PLATZHALTER
+========================================= */
+
+.slideshow-spacer {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+}
+
+/* =========================================
+   SEITENINHALT ÜBER DEM HINTERGRUND
+========================================= */
+
+.page-surface {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    min-height: 100vh;
+
+    background-color: #f7f7f7;
+}
+
+
+
+/* =========================================
+   PHOTOGRAPHY: GEMEINSAME ABSTÄNDE
+========================================= */
+
+:root {
+    --photo-control-gap: 8px;
+}
+
+@media (max-width: 550px) {
+    :root {
+        --photo-control-gap: 2px;
+    }
+}
+
+
+/* =========================================
+   PHOTOGRAPHY: HERO-BEREICH
+========================================= */
+
+.hero-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 2;
+}
+
+.hero-header-content {
+    min-height: 0;
+    padding-bottom: 0;
+}
+
+.hero-header .eyebrow {
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.hero-header .page-title-row {
+    position: relative;
+    top: auto;
+    background: transparent;
+    overflow: visible;
+}
+
+.hero-header .page-title-row h1 {
+    color: white;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.hero-header .page-description {
+    width: 100%;
+    max-width: 650px;
+    margin-top: 18px;
+    margin-bottom: 0;
+    color: rgba(255, 255, 255, 0.95);
+    line-height: 1.7;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+
+/* =========================================
+   ERSTES HAMBURGER-MENÜ: DAUERHAFT FIXIERT
+========================================= */
+
+.hero-header .page-title-row .menu-container {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + var(--photo-control-gap));
+    left: auto;
+
+    width: auto;
+    max-width: none;
+    margin: 0;
+
+    transform: translateY(-50%);
+    z-index: 1500;
+}
+
+.hero-header .page-title-row .menu-container.menu-pinned {
+    position: fixed !important;
+
+    top: var(--menu-fixed-top) !important;
+    left: var(--menu-fixed-left) !important;
+
+    right: auto !important;
+    width: auto !important;
+    margin: 0 !important;
+
+    transform: none !important;
+    z-index: 1500;
+}
+
+/* Transparenter Button */
+
+.hero-header .menu-toggle,
+.hero-header .menu-toggle:hover {
+    background: transparent;
+    box-shadow: none;
+}
+
+.hero-header .menu-toggle span {
+    background-color: white;
+    box-shadow: none;
+}
+
+
+/* =========================================
+   KAPITEL: STICKY-STEUERELEMENTE
+========================================= */
+
+.photo-chapters {
+    position: relative;
+    overflow: visible;
+}
+
+.chapter-sticky-controls {
+    position: sticky;
+    top: 12px;
+    z-index: 1100;
+
+    display: block;
+    height: 42px;
+
+    margin: 0 0 -42px;
+
+    pointer-events: none;
+    overflow: visible;
+}
+
+
+/* =========================================
+   ZWEITES HAMBURGER-MENÜ
+========================================= */
+
+.sticky-menu-container {
+    position: absolute;
+
+    top: var(--sticky-menu-top, 0px);
+    right: calc(100% + var(--photo-control-gap));
+    left: auto;
+
+    width: auto;
+    max-width: none;
+    margin: 0;
+
+    transform: none;
+    z-index: 1200;
+
+    pointer-events: auto;
+}
+
+.sticky-menu-container .menu-toggle,
+.sticky-menu-container .menu-toggle:hover {
+    background: transparent;
+    box-shadow: none;
+}
+
+.sticky-menu-container .menu-toggle span {
+    background-color: #292929;
+    box-shadow: none;
+}
+
+/* Dropdown bleibt bedienbar */
+
+.sticky-menu-container .menu-dropdown {
+    pointer-events: auto;
+}
+
+
+/* =========================================
+   ZURÜCK-NACH-OBEN-BUTTON
+========================================= */
+
+.chapter-sticky-controls .top-button {
+    position: absolute;
+
+    top: var(--sticky-arrow-top, 0px);
+    left: calc(100% + var(--photo-control-gap));
+    right: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    margin: 0;
+    padding: 0;
+
+    color: #292929;
+    background: transparent;
+    border-radius: 6px;
+    box-shadow: none;
+
+    font-size: 25px;
+    text-decoration: none;
+
+    transform: none;
+    pointer-events: auto;
+
+    transition: transform 0.2s ease;
+}
+
+.chapter-sticky-controls .top-button:hover {
+    background: transparent;
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   RESPONSIVE: KLEINE BILDSCHIRME
+========================================= */
+
+@media (max-width: 550px) {
+
+    .chapter-sticky-controls .top-button {
+        width: 36px;
+        height: 36px;
+        font-size: 22px;
+    }
+
+}
+
+
+/* =========================================
+   ERSTES HAMBURGER-MENÜ: GLOBAL FIXIERT
+========================================= */
+
+.hero-fixed-menu {
+    position: fixed !important;
+
+    top: var(--hero-menu-top) !important;
+    left: var(--hero-menu-left) !important;
+    right: auto !important;
+
+    width: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px !important;
+
+    height: 42px;
+    margin: 0 !important;
+    padding: 0;
+
+    transform: none !important;
+
+    z-index: 9998 !important;
+    pointer-events: auto;
+}
+
+/* Transparenter Hintergrund */
+
+.hero-fixed-menu .menu-toggle,
+.hero-fixed-menu .menu-toggle:hover {
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Weiße Menü-Balken */
+
+.hero-fixed-menu .menu-toggle span {
+    background-color: white;
+    box-shadow: none;
+}
+
+/* =========================================
+   PHOTOGRAPHY: HORIZONTALE NAVIGATION
+========================================= */
+
+.hero-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    margin: 0 0 clamp(35px, 5vh, 55px);
+    padding: 0;
+
+    gap: 16px;
+}
+
+/* Navigationslinks */
+
+.hero-navigation a {
+    display: inline-block;
+
+    color: #ffffff;
+    text-decoration: none;
+
+    font-size: clamp(13px, 1.2vw, 16px);
+    font-weight: 400;
+
+    white-space: nowrap;
+
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+
+    transition:
+        color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+/* Tobias Demmel als Startseiten-Link */
+
+.hero-navigation .hero-nav-home {
+    font-weight: 600;
+}
+
+/* Aktuelle Unterseite */
+
+.hero-navigation a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1px;
+}
+
+/* Hover */
+
+.hero-navigation a:hover {
+    color: #ffffff;
+    opacity: 0.7;
+}
+
+
+/* =========================================
+   RESPONSIVE NAVIGATION
+========================================= */
+
+@media (max-width: 600px) {
+
+    .hero-navigation {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px 18px;
+        margin-bottom: 30px;
+    }
+
+    .hero-navigation a {
+        font-size: 13px;
+    }
+
+}
+
+/* Beschreibung unter Photography */
+
+.hero-header .page-description {
+    width: 100%;
+    max-width: none;
+
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+
+    overflow-x: visible;
+    line-height: 1.7;
+    text-align: justify;
+    text-align-last: left;
+}
+
+/* Hover-Effekt für die obere Navigation */
+
+.hero-navigation a {
+    display: inline-block;
+    transform: scale(1);
+    transform-origin: center;
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.hero-navigation a:hover {
+    transform: scale(1.08);
+    opacity: 0.8;
+}
+
+/* Obere Navigation: Fettschrift mit schwarzer Kontur */
+
+.hero-navigation a {
+    font-weight: 700;
+}
+
+/* Kapitel standardmäßig ausgeklappt */
+
+.photo-chapter[open] .chapter-content {
+    height: auto;
+    opacity: 1;
+}
+
+/* =========================================
+   PHOTOGRAPHY: SUCHFELD
+========================================= */
+
+:root {
+    --chapter-search-height: 46px;
+}
+
+.chapter-search {
+    display: block;
+    width: 100%;
+    height: var(--chapter-search-height);
+
+    margin: 0 0 22px;
+    padding: 0 16px;
+
+    background-color: #ededed;
+    border: 1px solid #e5e5e5;
+    border-radius: 9px;
+
+    color: #292929;
+    font-family: inherit;
+    font-size: 15px;
+
+    outline: none;
+    box-shadow: none;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.chapter-search::placeholder {
+    color: #888;
+    opacity: 1;
+}
+
+.chapter-search:focus {
+    background-color: #f2f2f2;
+    border-color: #c5c5c5;
+}
+
+
+/* =========================================
+   STICKY-STEUERELEMENTE AUF SUCHFELDHÖHE
+========================================= */
+
+.chapter-sticky-controls {
+    position: sticky;
+    top: 12px;
+    z-index: 1100;
+
+    width: 100%;
+    height: var(--chapter-search-height);
+
+    margin: 0 0 calc(-1 * var(--chapter-search-height));
+
+    pointer-events: none;
+    overflow: visible;
+}
+
+/* Hamburger-Menü links */
+
+.sticky-menu-container {
+    position: absolute;
+
+    top: 50%;
+    right: calc(100% + var(--photo-control-gap, 8px));
+    left: auto;
+
+    width: auto;
+    margin: 0;
+
+    transform: translateY(-50%);
+    pointer-events: auto;
+    z-index: 1200;
+}
+
+/* Pfeil rechts */
+
+.chapter-sticky-controls .top-button {
+    position: absolute;
+
+    top: 50%;
+    left: calc(100% + var(--photo-control-gap, 8px));
+
+    width: 42px;
+    height: 42px;
+
+    margin: 0;
+    transform: translateY(-50%);
+
+    background: transparent;
+    box-shadow: none;
+
+    pointer-events: auto;
+}
+
+.chapter-sticky-controls .top-button:hover {
+    background: transparent;
+    transform: translateY(calc(-50% - 3px));
+}
+
+/* Smartphone */
+
+@media (max-width: 550px) {
+
+    :root {
+        --chapter-search-height: 42px;
+    }
+
+    .chapter-sticky-controls .top-button {
+        width: 36px;
+        height: 36px;
+    }
+
+}
+
+
+
+/* Schwarzes Lösch-X im Suchfeld */
+
+.chapter-search::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+
+    width: 14px;
+    height: 14px;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(45deg, transparent 45%, #292929 45%, #292929 55%, transparent 55%),
+        linear-gradient(-45deg, transparent 45%, #292929 45%, #292929 55%, transparent 55%);
+}
